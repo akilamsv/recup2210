@@ -14,7 +14,7 @@ app.post("/contar", (req, res) => {
       });
     }
 
-    const verificarNumeros = numeros.every(n => typeof n === "number" && !isNaN(n));
+    const verificarNumeros = numeros.every(n => !isNaN(Number(n)));
 
     if (!verificarNumeros) {
       return res.status(400).json({
@@ -22,11 +22,14 @@ app.post("/contar", (req, res) => {
       });
     }
 
-    const resultado = numeros.reduce((soma, somaAtual) => soma + somaAtual, 0);
+    let soma = 0;
+    for (let i = 0; i < numeros.length; i++) {
+      soma += Number(numeros[i]);
+    }
 
     return res.status(200).json({
       mensagem: "Cálculo realizado com sucesso!",
-      resultado: resultado
+      resultado: soma
     });
   } catch (error) {
     return res.status(500).json({
